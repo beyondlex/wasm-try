@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust + WebAssembly Demo</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 24px; }
+      .card { max-width: 520px; border: 1px solid #ddd; padding: 16px; border-radius: 8px; }
+      input { padding: 6px 8px; }
+      button { padding: 6px 10px; margin-left: 6px; }
+      pre { background: #f6f6f6; padding: 12px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Rust + WebAssembly</h1>
+      <p>调用 Rust 函数：</p>
+      <div>
+        <input id="name" placeholder="输入名字" />
+        <button id="btn">Greet</button>
+      </div>
+      <p id="out"></p>
+      <pre id="sum"></pre>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
