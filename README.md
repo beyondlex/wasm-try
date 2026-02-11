@@ -49,3 +49,16 @@ python3 -m http.server --directory frontend 8080
 - `src/lib.rs`：Rust 导出函数
 - `pkg/`：`wasm-bindgen` 生成的 JS + Wasm（构建后出现）
 - `frontend/`：前端示例页面
+
+## 流程图（Mermaid）
+
+```mermaid
+flowchart LR
+  A[Rust 源码<br/>src/lib.rs] --> B[Cargo 编译<br/>wasm32-unknown-unknown]
+  B --> C[原始 Wasm<br/>wasm_demo.wasm]
+  C --> D[wasm-bindgen 生成胶水<br/>wasm_demo.js + wasm_demo_bg.wasm]
+  D --> E[前端加载 ES Module<br/>import init, { ... }]
+  E --> F[init() 加载 _bg.wasm<br/>实例化 Wasm]
+  F --> G[JS 调用导出函数<br/>add / greet]
+  G --> H[Wasm 执行 Rust 逻辑<br/>返回结果]
+```
